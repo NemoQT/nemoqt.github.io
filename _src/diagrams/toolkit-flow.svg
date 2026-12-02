@@ -1,0 +1,18 @@
+<svg class="dg" viewBox="0 0 760 270" role="img" aria-labelledby="tk-t tk-d" xmlns="http://www.w3.org/2000/svg">
+<title id="tk-t">Small Business AI Toolkit data flow</title>
+<desc id="tk-d">Customer messages and the business profile go through personal-data redaction, then through three modules (inquiries, follow-ups, marketing) that produce drafts and ready-to-use ChatGPT prompts. The owner approves or rejects every draft. Nothing is sent automatically.</desc>
+<defs><marker id="tk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="12" y="40" width="150" height="44" rx="8"/><text class="t" x="24" y="67">Customer messages</text>
+<rect class="box" x="12" y="104" width="150" height="44" rx="8"/><text class="t" x="24" y="131">Business profile</text>
+<rect class="box warn" x="196" y="60" width="130" height="72" rx="10"/><text class="t" x="208" y="88">Privacy filter</text><text class="s" x="208" y="108">removes emails,</text><text class="s" x="208" y="124">phones, card numbers</text>
+<rect class="box accent" x="360" y="24" width="200" height="144" rx="12"/>
+<text class="t" x="376" y="50">Three modules</text>
+<text class="s" x="376" y="78">Inquiries · sort, flag, draft replies</text><text class="s" x="376" y="106">Follow-ups · due dates + approvals</text><text class="s" x="376" y="134">Marketing · calendar + post drafts</text>
+<rect class="box" x="594" y="24" width="154" height="56" rx="10"/><text class="t" x="606" y="48">Drafts</text><text class="s" x="606" y="68">labeled as drafts</text>
+<rect class="box" x="594" y="96" width="154" height="56" rx="10"/><text class="t" x="606" y="120">ChatGPT prompts</text><text class="s" x="606" y="140">copy-ready, redacted</text>
+<rect class="box warn" x="360" y="204" width="388" height="52" rx="10"/><text class="t" x="376" y="228">Owner approves or rejects every draft</text><text class="s" x="376" y="246">There is no send function. Nothing leaves the device.</text>
+<path class="line" d="M162 62 C 180 62, 180 88, 194 90" marker-end="url(#tk-a)"/><path class="line" d="M162 126 C 180 126, 180 106, 194 104" marker-end="url(#tk-a)"/>
+<path class="line" d="M326 96 L358 96" marker-end="url(#tk-a)"/>
+<path class="line" d="M560 70 L592 56" marker-end="url(#tk-a)"/><path class="line" d="M560 120 L592 124" marker-end="url(#tk-a)"/>
+<path class="line" d="M671 152 C 671 178, 600 190, 560 202" marker-end="url(#tk-a)"/>
+</svg>

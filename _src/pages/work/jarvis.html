@@ -1,0 +1,88 @@
+title: JARVIS: research and paper-trading engineering — Diego Jimenez Hueso
+description: An engineering case study of a Python research and paper-trading system built around statistical controls, human oversight and an honest negative result. Paper only; no performance claims.
+path: /work/jarvis/
+---
+<div class="wrap">
+  <header class="cs-hero">
+    <p class="crumbs"><a href="../../#work">← All work</a></p>
+    <ul class="chips"><li class="chip dev">Research · paper only</li><li class="chip">Supporting project</li></ul>
+    <h1>JARVIS: research engineering that admits "no edge"</h1>
+    <p class="lead">A Python system that tests trading ideas and runs them in simulation under strict controls. It is a lesson in building something complex, keeping a person in charge of it, and reporting the result honestly, including when the result is negative.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Designer and director; implementation by Claude Code under my rules</dd></div>
+      <div><dt>Period</dt><dd>19 November – 2 December 2026 (operating on one PC)</dd></div>
+      <div><dt>Stack</dt><dd>Python, SQLite, Webull and Alpaca sandbox APIs</dd></div>
+      <div><dt>Status (2 Dec 2026)</dt><dd>Research and shadow trading; paper only; no demonstrated edge</dd></div>
+    </dl>
+  </header>
+  <div class="cs-body">
+    <nav class="toc" aria-label="On this page"><ol>
+      <li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#approach">Approach</a></li>
+      <li><a href="#ai">How AI was used</a></li><li><a href="#build">What was built</a></li><li><a href="#results">Results</a></li>
+      <li><a href="#lessons">Lessons</a></li><li><a href="#links">Links</a></li></ol></nav>
+    <div class="prose">
+      <div class="callout warn"><p>This is an engineering case study, not a trading product or investment advice. No live trading exists in the code, and no returns are claimed.</p></div>
+      <section id="problem"><h2>1. The problem</h2>
+        <p>Most trading ideas look good on past data and fail on new data. The engineering challenge is to build a system that tests ideas honestly, cannot touch real money while it is learning, and keeps a person firmly in control of anything with risk attached.</p>
+      </section>
+      <section id="role"><h2>2. My role</h2>
+        <p>I designed the system, wrote the rules it is built under and directed the work. Claude Code, an AI coding assistant, implemented most of the code: all 43 of my commits carry its co-author line.</p>
+        <p>JARVIS is built on a private fork of Webull's open-source, Apache-2.0 project <a href="https://github.com/webull-inc/webull-openapi-skills">webull-openapi-skills</a>. Webull's files are theirs. My part is the JARVIS package: 109 modules and about 28,900 lines, together with its tests, scripts and documentation.</p>
+      </section>
+      <section id="approach"><h2>3. Approach</h2>
+        <figure><!--#svg jarvis-gates --><figcaption>Each idea must pass every gate in order. The live path does not exist.</figcaption></figure>
+        <ul>
+          <li><b>Statistics before excitement.</b> Many ideas are tested at once, with false-discovery-rate control, so lucky results are not mistaken for skill.</li>
+          <li><b>Untouched holdout data.</b> Each confirmation test is registered once and looked at once.</li>
+          <li><b>Keep the ledgers apart.</b> Backtest, shadow (simulated fills at live quotes) and paper results are never mixed.</li>
+          <li><b>Safety enforced in code, not by convention.</b> The broker layer refuses non-sandbox hosts and refuses to start outside the sandbox.</li>
+        </ul>
+      </section>
+      <section id="ai"><h2>4. How AI was used</h2>
+        <p><b>In development:</b> Claude Code wrote most of the implementation under a project rules file, with hooks that log development activity. <b>At runtime:</b> no language model makes any decision. The assistant and research director are deterministic, and voice runs on local models. An optional OpenAI review step is built but has never been switched on.</p>
+      </section>
+      <section id="build"><h2>5. What was built</h2>
+        <ul>
+          <li>Market-data ingestion with data-quality checks and a shared request budget for API rate limits</li>
+          <li>Research and backtesting with false-discovery-rate control, holdout confirmation and robustness checks</li>
+          <li>Shadow and paper execution through Webull's sandbox and Alpaca's paper API, with an order state machine that reconciles uncertain orders instead of re-sending them</li>
+          <li>A nine-step readiness check (R1–R9), including hash-pinned validation of the execution code</li>
+          <li>Human oversight:
+            <ul>
+              <li>a PIN for start, resume, stop and reset</li>
+              <li>an emergency lock that survives restarts, plus a kill file</li>
+              <li>risk settings that can only be tightened</li>
+              <li>one-time codes for broker test orders</li>
+              <li>signed, short-lived remote commands</li>
+            </ul>
+          </li>
+          <li>Watchdogs, crash-safe database transactions, an incident journal and daily and weekly reports</li>
+        </ul>
+      </section>
+      <section id="results"><h2>6. Results and status (2 December 2026)</h2>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Measure</th><th>Value</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Automated tests</td><td>909 passed, 0 failed</td><td>Self-recorded on 2 Dec 2026; includes Webull's upstream tests; my modules contain 531 test functions; no CI</td></tr>
+            <tr><td>Strategy ideas tested</td><td>56,309</td><td>None qualified</td></tr>
+            <tr><td>Formal confirmations</td><td>1 passed</td><td>Then rejected by robustness checks</td></tr>
+            <tr><td>Paper promotion attempts</td><td>3 refused</td><td>Blocked by the readiness check, as designed</td></tr>
+            <tr><td>Incident journal</td><td>536 entries</td><td>Outages, rate limits and restarts, each handled and logged</td></tr>
+            <tr><td>Alpaca paper verification</td><td>9/9 steps passed</td><td>Staging only, 2 Dec 2026</td></tr>
+          </tbody></table></div>
+        <p>The project's own conclusion is <b>"no demonstrated edge"</b>. That counts as a success for the method: the system did what it was built to do, which is to refuse to fool its owner.</p>
+      </section>
+      <section id="lessons"><h2>7. Lessons learned</h2>
+        <ol>
+          <li><b>Statistical discipline matters more than clever ideas.</b> With 56,000 tries, something always looks good by chance.</li>
+          <li><b>Safety rules belong in code.</b> A paper-only promise is only real when the code refuses live hosts.</li>
+          <li><b>Write down every incident.</b> The journal turned outages and rate-limit storms into concrete fixes.</li>
+          <li><b>The same controls apply to business AI.</b> Human approval, limits that can only tighten, and clear separation between test and live carry straight over to small-business automation.</li>
+        </ol>
+      </section>
+      <section id="links"><h2>8. Links</h2>
+        <ul><li><a href="https://github.com/NemoQT/jarvis-showcase">jarvis-showcase on GitHub</a>: architecture, methodology, safety design, and a runnable set of the safety patterns on synthetic data (it cannot trade)</li></ul>
+      </section>
+    </div>
+  </div>
+</div>

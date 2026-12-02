@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Below: a Unity game built with AI agents — Diego Jimenez Hueso</title>
+<meta name="description" content="An engineering case study of Static Below, a solo, AI-assisted psychological horror game in Unity 6.3 HDRP. In development; private playtests only.">
+<meta name="author" content="Diego Jimenez Hueso">
+<link rel="canonical" href="https://nemoqt.github.io/work/static-below/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Static Below: a Unity game built with AI agents — Diego Jimenez Hueso">
+<meta property="og:description" content="An engineering case study of Static Below, a solo, AI-assisted psychological horror game in Unity 6.3 HDRP. In development; private playtests only.">
+<meta property="og:url" content="https://nemoqt.github.io/work/static-below/">
+<meta property="og:image" content="https://nemoqt.github.io/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Diego Jimenez Hueso, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="42.5" text-anchor="middle" fill="var(--accent)" font-family="var(--sans)" font-size="27" font-weight="700" letter-spacing="-1">DJ</text></svg>
+      <span>Diego Jimenez Hueso</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../#approach">Approach</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="cs-hero">
+    <p class="crumbs"><a href="../../#work">← All work</a></p>
+    <ul class="chips"><li class="chip dev">In development</li><li class="chip">Private playtests</li><li class="chip">Supporting project</li></ul>
+    <h1>Static Below: running a large AI-built codebase responsibly</h1>
+    <p class="lead">A first-person psychological horror game, built solo with AI coding agents. What makes it worth a case study is the discipline that kept a fast-moving, mostly AI-written project testable, reviewable and recoverable.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Solo developer and director of AI agents (public name: Nemo)</dd></div>
+      <div><dt>Period</dt><dd>23 September 2026 – present</dd></div>
+      <div><dt>Stack</dt><dd>Unity 6.3 LTS, HDRP, C#, Netcode for GameObjects, Steamworks</dd></div>
+      <div><dt>Status (2 Dec 2026)</dt><dd>Playable prototype campaign; not released; no release date</dd></div>
+    </dl>
+  </header>
+  <div class="cs-body">
+    <nav class="toc" aria-label="On this page"><ol>
+      <li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#approach">Approach</a></li>
+      <li><a href="#ai">How AI was used</a></li><li><a href="#build">What was built</a></li><li><a href="#results">Status</a></li>
+      <li><a href="#lessons">Lessons</a></li><li><a href="#links">Links</a></li></ol></nav>
+    <div class="prose">
+      <section id="problem"><h2>1. The problem</h2>
+        <p>One person cannot write a game of this scope alone. AI agents can write a great deal of code very quickly, but without structure that speed turns into chaos: regressions, lost work and features that "pass" without actually working. The real problem was governance. How do you direct, verify and recover a codebase that is changing every hour?</p>
+      </section>
+      <section id="role"><h2>2. My role</h2>
+        <p>I am the sole developer. I set the creative direction and the written rules the agents work under, decide what ships to playtesters, and judge the results. The agents implement. Of 1,167 commits between 23 September and 28 November 2026, 1,157 carry a Claude co-author line. I do not present this code as hand-written.</p>
+      </section>
+      <section id="approach"><h2>3. Approach</h2>
+        <figure><svg class="dg" viewBox="0 0 760 270" role="img" aria-labelledby="sb-t sb-d" xmlns="http://www.w3.org/2000/svg">
+<title id="sb-t">Static Below AI-assisted production and QA loop</title>
+<desc id="sb-d">The owner sets direction through written rules and directives. AI coding agents build in the Unity Editor through MCP and in Blender run headless. Changes pass validators and over 1,500 EditMode tests, then scripted players run real Windows builds through the normal controller. Results go into owner review packages and an issue registry, which feeds the next round. Verified backup checkpoints run alongside.</desc>
+<defs><marker id="sb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box warn" x="12" y="20" width="160" height="80" rx="10"/><text class="t" x="24" y="46">Owner direction</text><text class="s" x="24" y="66">rules files, directives,</text><text class="s" x="24" y="84">spending + release gates</text>
+<rect class="box accent" x="206" y="20" width="160" height="80" rx="10"/><text class="t" x="218" y="46">AI coding agents</text><text class="s" x="218" y="66">Claude Code, Cursor</text><text class="s" x="218" y="84">Unity via MCP, Blender</text>
+<rect class="box" x="400" y="20" width="160" height="80" rx="10"/><text class="t" x="412" y="46">Automated checks</text><text class="s" x="412" y="66">validators +</text><text class="s" x="412" y="84">1,532 EditMode tests</text>
+<rect class="box" x="594" y="20" width="154" height="80" rx="10"/><text class="t" x="606" y="46">Build-level QA</text><text class="s" x="606" y="66">scripted player, real</text><text class="s" x="606" y="84">builds, no teleporting</text>
+<rect class="box" x="400" y="170" width="160" height="80" rx="10"/><text class="t" x="412" y="196">Owner review</text><text class="s" x="412" y="216">screenshots, footage,</text><text class="s" x="412" y="234">review packages</text>
+<rect class="box" x="206" y="170" width="160" height="80" rx="10"/><text class="t" x="218" y="196">Issue registry</text><text class="s" x="218" y="216">2,566 entries,</text><text class="s" x="218" y="234">validated snapshot</text>
+<rect class="box muted" x="594" y="170" width="154" height="80" rx="10"/><text class="t" x="606" y="196">Backups</text><text class="s" x="606" y="216">700+ verified</text><text class="s" x="606" y="234">GitHub checkpoints</text>
+<path class="line" d="M172 60 L204 60" marker-end="url(#sb-a)"/><path class="line" d="M366 60 L398 60" marker-end="url(#sb-a)"/><path class="line" d="M560 60 L592 60" marker-end="url(#sb-a)"/>
+<path class="line" d="M640 100 C 640 140, 600 210, 562 210" marker-end="url(#sb-a)"/>
+<path class="line" d="M400 210 L368 210" marker-end="url(#sb-a)"/>
+<path class="line" d="M206 210 C 92 210, 92 150, 92 102" marker-end="url(#sb-a)"/>
+</svg><figcaption>The production and QA loop.</figcaption></figure>
+        <ul>
+          <li><b>Written rules and directives.</b> Rules files, about 74 recorded owner directives, spending limits, and my approval required for every playtest release.</li>
+          <li><b>Automated checks everywhere.</b> Validators for each environment and 1,532 EditMode tests passing (2 December 2026).</li>
+          <li><b>Testing the real game.</b> Scripted players drive the normal character controller inside real Windows builds, with no teleporting. They have completed the campaign from New Game to every ending, most recently on 2 December 2026.</li>
+          <li><b>One issue registry.</b> 2,566 entries, each with severity, status and evidence. Its snapshot is validated by a script.</li>
+          <li><b>Backups that never touch the working branch.</b> 700+ verified GitHub checkpoints and a tested restore.</li>
+        </ul>
+      </section>
+      <section id="ai"><h2>4. How AI was used</h2>
+        <p><b>Development.</b> Cursor Agent until early October 2026, then Claude Code as the main implementer. Claude Code drives the Unity Editor through MCP for Unity and runs Blender headless to generate props. Some 3D assets were generated with AI tools such as Meshy and Higgsfield, and their license reviews are still open and tracked.</p>
+        <p><b>Runtime.</b> None. A build filter strips the AI, inference and MCP packages from every player build, and this has been verified.</p>
+      </section>
+      <section id="build"><h2>5. What was built</h2>
+        <ul>
+          <li>An eight-chapter campaign across 16 scenes, playable end to end. About 1,000 C# files and 345,000 lines, much of it editor tooling and most of it written by AI.</li>
+          <li>Creature AI that only knows what it can see or hear</li>
+          <li>A crash-safe save system with checksums and rotating backups</li>
+          <li>A music director with a build gate that fails closed on uncleared music</li>
+          <li>Host-authoritative co-op with a custom Steam sockets transport and a Relay fallback</li>
+          <li>A hash-pinned private release pipeline: 16 friends-only playtest builds between 1 October and 28 November 2026, plus in-game tester feedback</li>
+        </ul>
+      </section>
+      <section id="results"><h2>6. Status and limits (2 December 2026)</h2>
+        <p class="small muted">Screenshots are withheld until license reviews for some in-game assets are complete.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Area</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Campaign</td><td>Complete and playable as a prototype. The project's own audit says it is not ready for public release, and pacing and horror design are being reworked.</td></tr>
+            <tr><td>Automated tests</td><td>1,532 / 1,532 EditMode tests passing; only one PlayMode test</td></tr>
+            <tr><td>Multiplayer</td><td>Two-PC and three-PC Steam sessions proven on 29 September 2026, on an early build. The current campaign's co-op is verified only between two game processes on one PC, so online co-op is not claimed.</td></tr>
+            <tr><td>Issue registry</td><td>2,566 entries. Open Critical and High issues remain, and the release-candidate gates are not yet met.</td></tr>
+            <tr><td>Release</td><td>Private playtests only; no public store page, no release date</td></tr>
+          </tbody></table></div>
+      </section>
+      <section id="lessons"><h2>7. Lessons learned</h2>
+        <ol>
+          <li><b>AI multiplies output, and with it the need for verification.</b> Tests, validators and build-level QA are what turn speed into progress.</li>
+          <li><b>"It compiles" is not evidence.</b> An issue is closed only with captured proof.</li>
+          <li><b>Make recovery boring.</b> Automatic checkpoints that never touch the working branch made bold changes safe.</li>
+          <li><b>Be honest about status.</b> "Playable prototype" and "ready to release" are different claims.</li>
+        </ol>
+      </section>
+      <section id="links"><h2>8. Links</h2>
+        <ul><li><a href="https://github.com/NemoQT/static-below-showcase">static-below-showcase on GitHub</a>: architecture, workflow, testing, and small standalone demos of the QA patterns (no game source)</li></ul>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Diego Jimenez Hueso · NEMO Growth LLC · Central New Jersey.<br>Independent work. Product names (ChatGPT, OpenAI, Replit, Webull, Alpaca, Unity) are used only to describe tools; no affiliation or endorsement is implied.</p>
+    <p><a href="mailto:hello@nemogrowth.com">hello@nemogrowth.com</a> · <a href="https://www.linkedin.com/in/diego-jimenez-hueso-646069340/">LinkedIn</a> · <a href="https://github.com/NemoQT">GitHub</a> · <a href="https://nemogrowth.com">nemogrowth.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

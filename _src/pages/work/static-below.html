@@ -1,0 +1,79 @@
+title: Static Below: a Unity game built with AI agents — Diego Jimenez Hueso
+description: An engineering case study of Static Below, a solo, AI-assisted psychological horror game in Unity 6.3 HDRP. In development; private playtests only.
+path: /work/static-below/
+---
+<div class="wrap">
+  <header class="cs-hero">
+    <p class="crumbs"><a href="../../#work">← All work</a></p>
+    <ul class="chips"><li class="chip dev">In development</li><li class="chip">Private playtests</li><li class="chip">Supporting project</li></ul>
+    <h1>Static Below: running a large AI-built codebase responsibly</h1>
+    <p class="lead">A first-person psychological horror game, built solo with AI coding agents. What makes it worth a case study is the discipline that kept a fast-moving, mostly AI-written project testable, reviewable and recoverable.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Solo developer and director of AI agents (public name: Nemo)</dd></div>
+      <div><dt>Period</dt><dd>23 September 2026 – present</dd></div>
+      <div><dt>Stack</dt><dd>Unity 6.3 LTS, HDRP, C#, Netcode for GameObjects, Steamworks</dd></div>
+      <div><dt>Status (2 Dec 2026)</dt><dd>Playable prototype campaign; not released; no release date</dd></div>
+    </dl>
+  </header>
+  <div class="cs-body">
+    <nav class="toc" aria-label="On this page"><ol>
+      <li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#approach">Approach</a></li>
+      <li><a href="#ai">How AI was used</a></li><li><a href="#build">What was built</a></li><li><a href="#results">Status</a></li>
+      <li><a href="#lessons">Lessons</a></li><li><a href="#links">Links</a></li></ol></nav>
+    <div class="prose">
+      <section id="problem"><h2>1. The problem</h2>
+        <p>One person cannot write a game of this scope alone. AI agents can write a great deal of code very quickly, but without structure that speed turns into chaos: regressions, lost work and features that "pass" without actually working. The real problem was governance. How do you direct, verify and recover a codebase that is changing every hour?</p>
+      </section>
+      <section id="role"><h2>2. My role</h2>
+        <p>I am the sole developer. I set the creative direction and the written rules the agents work under, decide what ships to playtesters, and judge the results. The agents implement. Of 1,167 commits between 23 September and 28 November 2026, 1,157 carry a Claude co-author line. I do not present this code as hand-written.</p>
+      </section>
+      <section id="approach"><h2>3. Approach</h2>
+        <figure><!--#svg static-below-loop --><figcaption>The production and QA loop.</figcaption></figure>
+        <ul>
+          <li><b>Written rules and directives.</b> Rules files, about 74 recorded owner directives, spending limits, and my approval required for every playtest release.</li>
+          <li><b>Automated checks everywhere.</b> Validators for each environment and 1,532 EditMode tests passing (2 December 2026).</li>
+          <li><b>Testing the real game.</b> Scripted players drive the normal character controller inside real Windows builds, with no teleporting. They have completed the campaign from New Game to every ending, most recently on 2 December 2026.</li>
+          <li><b>One issue registry.</b> 2,566 entries, each with severity, status and evidence. Its snapshot is validated by a script.</li>
+          <li><b>Backups that never touch the working branch.</b> 700+ verified GitHub checkpoints and a tested restore.</li>
+        </ul>
+      </section>
+      <section id="ai"><h2>4. How AI was used</h2>
+        <p><b>Development.</b> Cursor Agent until early October 2026, then Claude Code as the main implementer. Claude Code drives the Unity Editor through MCP for Unity and runs Blender headless to generate props. Some 3D assets were generated with AI tools such as Meshy and Higgsfield, and their license reviews are still open and tracked.</p>
+        <p><b>Runtime.</b> None. A build filter strips the AI, inference and MCP packages from every player build, and this has been verified.</p>
+      </section>
+      <section id="build"><h2>5. What was built</h2>
+        <ul>
+          <li>An eight-chapter campaign across 16 scenes, playable end to end. About 1,000 C# files and 345,000 lines, much of it editor tooling and most of it written by AI.</li>
+          <li>Creature AI that only knows what it can see or hear</li>
+          <li>A crash-safe save system with checksums and rotating backups</li>
+          <li>A music director with a build gate that fails closed on uncleared music</li>
+          <li>Host-authoritative co-op with a custom Steam sockets transport and a Relay fallback</li>
+          <li>A hash-pinned private release pipeline: 16 friends-only playtest builds between 1 October and 28 November 2026, plus in-game tester feedback</li>
+        </ul>
+      </section>
+      <section id="results"><h2>6. Status and limits (2 December 2026)</h2>
+        <p class="small muted">Screenshots are withheld until license reviews for some in-game assets are complete.</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Area</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Campaign</td><td>Complete and playable as a prototype. The project's own audit says it is not ready for public release, and pacing and horror design are being reworked.</td></tr>
+            <tr><td>Automated tests</td><td>1,532 / 1,532 EditMode tests passing; only one PlayMode test</td></tr>
+            <tr><td>Multiplayer</td><td>Two-PC and three-PC Steam sessions proven on 29 September 2026, on an early build. The current campaign's co-op is verified only between two game processes on one PC, so online co-op is not claimed.</td></tr>
+            <tr><td>Issue registry</td><td>2,566 entries. Open Critical and High issues remain, and the release-candidate gates are not yet met.</td></tr>
+            <tr><td>Release</td><td>Private playtests only; no public store page, no release date</td></tr>
+          </tbody></table></div>
+      </section>
+      <section id="lessons"><h2>7. Lessons learned</h2>
+        <ol>
+          <li><b>AI multiplies output, and with it the need for verification.</b> Tests, validators and build-level QA are what turn speed into progress.</li>
+          <li><b>"It compiles" is not evidence.</b> An issue is closed only with captured proof.</li>
+          <li><b>Make recovery boring.</b> Automatic checkpoints that never touch the working branch made bold changes safe.</li>
+          <li><b>Be honest about status.</b> "Playable prototype" and "ready to release" are different claims.</li>
+        </ol>
+      </section>
+      <section id="links"><h2>8. Links</h2>
+        <ul><li><a href="https://github.com/NemoQT/static-below-showcase">static-below-showcase on GitHub</a>: architecture, workflow, testing, and small standalone demos of the QA patterns (no game source)</li></ul>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEMO Growth: the operations platform behind my agency — Diego Jimenez Hueso</title>
+<meta name="description" content="Case study of the sales and operations platform behind NEMO Growth LLC, built with AI-assisted development, with two OpenAI-powered assistants that keep a person in charge.">
+<meta name="author" content="Diego Jimenez Hueso">
+<link rel="canonical" href="https://nemoqt.github.io/work/nemo-growth/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEMO Growth: the operations platform behind my agency — Diego Jimenez Hueso">
+<meta property="og:description" content="Case study of the sales and operations platform behind NEMO Growth LLC, built with AI-assisted development, with two OpenAI-powered assistants that keep a person in charge.">
+<meta property="og:url" content="https://nemoqt.github.io/work/nemo-growth/">
+<meta property="og:image" content="https://nemoqt.github.io/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Diego Jimenez Hueso, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="42.5" text-anchor="middle" fill="var(--accent)" font-family="var(--sans)" font-size="27" font-weight="700" letter-spacing="-1">DJ</text></svg>
+      <span>Diego Jimenez Hueso</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../#approach">Approach</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="cs-hero">
+    <p class="crumbs"><a href="../../#work">← All work</a></p>
+    <ul class="chips"><li class="chip ok">In production use</li><li class="chip dev">AI features</li></ul>
+    <h1>NEMO Growth: one place for every prospect</h1>
+    <p class="lead">I needed a dependable way to find, contact and follow up with local businesses, and to run my agency, without juggling a phone, an inbox, a calendar and a spreadsheet. So I built one platform for the whole journey, with AI that drafts and suggests while people decide.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Founder, product owner, director of AI development</dd></div>
+      <div><dt>Period</dt><dd>28 July – 27 November 2026 (205 commits); in use since</dd></div>
+      <div><dt>Stack</dt><dd>TypeScript, Express 5, PostgreSQL, OpenAI, Stripe, Gmail</dd></div>
+      <div><dt>Status (2 Dec 2026)</dt><dd>In production use by NEMO Growth's team; source private</dd></div>
+    </dl>
+  </header>
+  <div class="cs-body">
+    <nav class="toc" aria-label="On this page"><ol>
+      <li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#approach">Approach</a></li>
+      <li><a href="#ai">How AI was used</a></li><li><a href="#build">What was built</a></li><li><a href="#results">Verified results</a></li>
+      <li><a href="#screens">Screenshots</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#links">Links</a></li></ol></nav>
+    <div class="prose">
+      <section id="problem"><h2>1. The problem</h2>
+        <p>NEMO Growth builds websites, runs advertising and sets up tracked follow-up for local service businesses. Winning each new customer is a chain of small steps: research a business, call or email it, follow up on the right day, send a proposal and an agreement, take the first payment, and collect what is needed to start.</p>
+        <p>Spread across separate tools, those steps break down in predictable ways. Follow-ups slip, nobody can see the whole pipeline, and a second person cannot tell what has already been said. This is the same problem the agency solves for its customers, who often "pay for attention, then lose the opportunity in the follow-up".</p>
+      </section>
+      <section id="role"><h2>2. My role</h2>
+        <p>I own the business and the platform. I defined the workflows, decided what to build and in what order, and directed an AI coding agent through the build. I tested the results, chose when work was ready for production, and I run the platform day to day.</p>
+        <p>To be precise about authorship: Replit Agent wrote 186 of the 205 commits. The other 19 were mine.</p>
+      </section>
+      <section id="approach"><h2>3. Approach</h2>
+        <ul>
+          <li><b>Model the business first.</b> Prospects, stages, activities, follow-ups, proposals, agreements, orders and onboarding come first. Integrations are added around them.</li>
+          <li><b>One contract for the API.</b> Requests are defined once in OpenAPI. Typed client hooks and Zod validators are generated from that definition.</li>
+          <li><b>Rules as code.</b> Permissions, approvals, email operations and call-recording retention each live in a small policy module with its own tests.</li>
+          <li><b>Plan in small tasks.</b> Each task states what and why, what "done" looks like, the relevant files and its dependencies.</li>
+          <li><b>Keep environments separate.</b> Development and production use separate databases.</li>
+        </ul>
+      </section>
+      <section id="ai"><h2>4. How AI was used</h2>
+        <p><b>To build the software.</b> The AI coding agent turned my requirements into code. I reviewed and tested what it produced. This made a roughly 61,000-line TypeScript system feasible for a one-person company in four months.</p>
+        <p><b>Inside the product.</b> Two features call OpenAI models at runtime.</p>
+        <ul>
+          <li><b>The website assistant</b> answers visitors' questions about services and points them to the contact form. Its instructions require it to say it is an AI if asked, to ask at most one qualifying question, and never to invent prices, results, testimonials or clients, or claim that an appointment was booked. Each visitor is limited to 12 requests per 10 minutes.</li>
+          <li><b>NEMO Manager</b> is an internal assistant for staff. It can act only through a registry of 40 declared tools. Each tool has a read or write type, a risk level, a strict input schema and an approval flag. Saving an email draft to Gmail is high risk and needs a person's approval, as do approving outreach batches, approving researched prospects and creating prospects. What it may do is decided by the signed-in staff member's role, never by text the model writes.</li>
+        </ul>
+        <figure><svg class="dg" viewBox="0 0 760 250" role="img" aria-labelledby="ng-t ng-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ng-t">How NEMO Manager decides whether an AI-proposed action may run</title>
+<desc id="ng-d">The model proposes a tool call. The server checks the tool exists in the registry and its input is valid, then checks the signed-in user's role. Read and low-risk actions run; high-risk actions such as saving an email draft wait for a person's approval. Text written by the model is ignored by these checks.</desc>
+<defs><marker id="ng-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box accent" x="12" y="88" width="138" height="64" rx="10"/><text class="t" x="24" y="114">Model proposes</text><text class="s" x="24" y="134">tool + input</text>
+<rect class="box" x="186" y="88" width="150" height="64" rx="10"/><text class="t" x="198" y="114">Registry check</text><text class="s" x="198" y="134">known tool? valid input?</text>
+<rect class="box" x="372" y="88" width="150" height="64" rx="10"/><text class="t" x="384" y="114">Role check</text><text class="s" x="384" y="134">signed-in user only</text>
+<rect class="box" x="572" y="20" width="176" height="56" rx="10"/><text class="t" x="584" y="44">Runs</text><text class="s" x="584" y="64">read / low-risk write</text>
+<rect class="box warn" x="572" y="164" width="176" height="64" rx="10"/><text class="t" x="584" y="190">Waits for a person</text><text class="s" x="584" y="210">drafts to Gmail, outreach</text>
+<path class="line" d="M150 120 L184 120" marker-end="url(#ng-a)"/>
+<path class="line" d="M336 120 L370 120" marker-end="url(#ng-a)"/>
+<path class="line" d="M522 112 C 548 112, 548 48, 570 48" marker-end="url(#ng-a)"/>
+<path class="line" d="M522 128 C 548 128, 548 196, 570 196" marker-end="url(#ng-a)"/>
+<text class="s" x="186" y="186">Refused: unknown tool, bad input,</text><text class="s" x="186" y="204">wrong role. Text the model writes</text><text class="s" x="186" y="222">never grants permission.</text>
+</svg><figcaption>How an action proposed by the AI is checked before it runs.</figcaption></figure>
+      </section>
+      <section id="build"><h2>5. What was built</h2>
+        <figure><svg class="dg" viewBox="0 0 760 400" role="img" aria-labelledby="na-t na-d" xmlns="http://www.w3.org/2000/svg">
+<title id="na-t">NEMO Growth platform architecture</title>
+<desc id="na-d">Public website, contact form and AI website assistant, plus a role-based staff app with the prospect pipeline, NEMO Manager, proposals and team tools, all call one TypeScript API. The API uses PostgreSQL and connects to OpenAI models, Gmail and Stripe. An ads integration is built but not in use.</desc>
+<defs><marker id="na-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box muted" x="16" y="16" width="220" height="168" rx="12"/>
+<text class="s" x="32" y="40">PUBLIC · nemogrowth.com</text>
+<rect class="box" x="32" y="52" width="188" height="34" rx="8"/><text class="t" x="44" y="74">Website and packages</text>
+<rect class="box" x="32" y="92" width="188" height="34" rx="8"/><text class="t" x="44" y="114">Contact form (SMS consent)</text>
+<rect class="box accent" x="32" y="132" width="188" height="34" rx="8"/><text class="t" x="44" y="154">AI website assistant</text>
+<rect class="box muted" x="16" y="200" width="220" height="184" rx="12"/>
+<text class="s" x="32" y="224">STAFF APP · role-based</text>
+<rect class="box" x="32" y="236" width="188" height="30" rx="8"/><text class="t" x="44" y="256">Prospect pipeline</text>
+<rect class="box accent" x="32" y="272" width="188" height="30" rx="8"/><text class="t" x="44" y="292">NEMO Manager (AI)</text>
+<rect class="box" x="32" y="308" width="188" height="30" rx="8"/><text class="t" x="44" y="328">Proposals · agreements</text>
+<rect class="box" x="32" y="344" width="188" height="30" rx="8"/><text class="t" x="44" y="364">Team · audit log</text>
+<rect class="box" x="300" y="150" width="170" height="100" rx="12"/>
+<text class="t" x="316" y="182">TypeScript API</text><text class="s" x="316" y="202">Express 5 · OpenAPI</text><text class="s" x="316" y="220">policies + tests</text>
+<path class="line" d="M236 100 C 268 100, 268 180, 298 182" marker-end="url(#na-a)"/>
+<path class="line" d="M236 292 C 268 292, 268 220, 298 218" marker-end="url(#na-a)"/>
+<rect class="box" x="300" y="300" width="170" height="70" rx="12"/><text class="t" x="316" y="330">PostgreSQL</text><text class="s" x="316" y="350">Drizzle ORM · migrations</text>
+<path class="line" d="M385 250 L385 298" marker-end="url(#na-a)"/>
+<rect class="box accent" x="540" y="40" width="200" height="56" rx="10"/><text class="t" x="556" y="64">OpenAI models</text><text class="s" x="556" y="84">via Replit integration</text>
+<rect class="box" x="540" y="112" width="200" height="44" rx="10"/><text class="t" x="556" y="139">Gmail</text>
+<rect class="box" x="540" y="172" width="200" height="44" rx="10"/><text class="t" x="556" y="199">Stripe checkout</text>
+<rect class="box muted" x="540" y="232" width="200" height="56" rx="10"/><text class="t" x="556" y="256">Meta / Google Ads</text><text class="s" x="556" y="276">built, not in use</text>
+<path class="line" d="M470 180 C 505 180, 505 68, 538 68" marker-end="url(#na-a)"/>
+<path class="line" d="M470 190 C 505 190, 505 134, 538 134" marker-end="url(#na-a)"/>
+<path class="line" d="M470 200 L538 194" marker-end="url(#na-a)"/>
+<path class="line dash" d="M470 215 C 505 215, 505 260, 538 260" marker-end="url(#na-a)"/>
+</svg><figcaption>System overview. Dashed: built but not in use.</figcaption></figure>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Area</th><th>Capabilities</th></tr></thead>
+          <tbody>
+            <tr><td>Pipeline</td><td>Prospect records, stages, assignment, notes, follow-up scheduling and snoozing, lead scores with explanations</td></tr>
+            <tr><td>Outreach</td><td>Gmail sync and delivery tracking, drafts for review, a calling queue, call recordings with a retention policy</td></tr>
+            <tr><td>Selling</td><td>Proposals, agreements with generated PDFs, checkout for the published packages through Stripe</td></tr>
+            <tr><td>Delivery</td><td>Client onboarding and fulfillment tasks</td></tr>
+            <tr><td>Team</td><td>Role-based access, audit log, staff activity, compensation and commission records</td></tr>
+            <tr><td>Marketing</td><td>Meta and Google ads integration with read-only and permission policies (not in use)</td></tr>
+          </tbody></table></div>
+        <p class="small muted">About 60,900 lines of TypeScript: a 27.5k-line API, a 24.8k-line web app, a database package and generated API clients, plus 52 automated test files (unit, integration, performance, browser and end-to-end). The tests were not re-run for this write-up.</p>
+      </section>
+      <section id="results"><h2>6. Verified results and status</h2>
+        <p>Row counts from the production database, read on 2 December 2026:</p>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Measure</th><th>Count</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>Prospect records</td><td>760</td><td>Local businesses researched as potential customers (not customers)</td></tr>
+            <tr><td>Prospect activities</td><td>2,438</td><td>Logged calls, emails, notes and stage changes (not sales)</td></tr>
+            <tr><td>Tracked email deliveries</td><td>75</td><td>Gmail delivery events</td></tr>
+            <tr><td>Call recordings</td><td>14</td><td>Kept under the retention policy</td></tr>
+            <tr><td>Staff accounts</td><td>3</td><td>Individual, role-based logins; 31 audit-log entries</td></tr>
+            <tr><td>NEMO Manager conversations</td><td>2</td><td>Early use of the AI staff assistant</td></tr>
+          </tbody></table></div>
+        <div class="callout warn"><p><b>What is not claimed.</b> No revenue, customer count, conversion rate or time saving, because none has been measured to a standard I would publish. The ads integration, onboarding, proposals and commissions are built but not yet used.</p></div>
+      </section>
+      <section id="screens"><h2>7. Screenshots</h2>
+        <div class="gallery">
+          <figure><img src="../../assets/img/nemo-home-services.jpg" alt="NEMO Growth homepage section: three services: websites, paid advertising, tracked follow-ups" width="1440" height="880" loading="lazy"><figcaption>Public homepage (2 Dec 2026).</figcaption></figure>
+          <figure><img src="../../assets/img/nemo-ai-demo.jpg" alt="AI Lead Assistant Demo page with six fictional sample industries" width="1440" height="820" loading="lazy"><figcaption>AI lead assistant demo with fictional businesses, ai.nemogrowth.com.</figcaption></figure>
+        </div>
+        <p class="small muted">The staff app is not shown because it holds real prospect data.</p>
+      </section>
+      <section id="lessons"><h2>8. Lessons learned</h2>
+        <ol>
+          <li><b>An AI coding agent needs rules it cannot ignore.</b> Permissions, approvals and retention became small tested policy modules, and that is what keeps hundreds of AI-generated changes consistent.</li>
+          <li><b>Give AI a fixed list of actions, not an open door.</b> Adding a capability means deliberately adding a tool.</li>
+          <li><b>Build what is used, then extend.</b> The pipeline, email and calling are used daily. Ads, onboarding and commissions were built ahead of demand and are not used yet.</li>
+          <li><b>Count activity honestly before claiming outcomes.</b></li>
+        </ol>
+      </section>
+      <section id="links"><h2>9. Links</h2>
+        <ul>
+          <li><a href="https://github.com/NemoQT/nemo-growth-showcase">nemo-growth-showcase on GitHub</a>: full documentation and a runnable example of the AI tool-registry pattern</li>
+          <li><a href="https://nemogrowth.com">nemogrowth.com</a> · <a href="https://nemogrowth.com/packages">published packages</a> · <a href="https://ai.nemogrowth.com">AI lead assistant demo</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Diego Jimenez Hueso · NEMO Growth LLC · Central New Jersey.<br>Independent work. Product names (ChatGPT, OpenAI, Replit, Webull, Alpaca, Unity) are used only to describe tools; no affiliation or endorsement is implied.</p>
+    <p><a href="mailto:hello@nemogrowth.com">hello@nemogrowth.com</a> · <a href="https://www.linkedin.com/in/diego-jimenez-hueso-646069340/">LinkedIn</a> · <a href="https://github.com/NemoQT">GitHub</a> · <a href="https://nemogrowth.com">nemogrowth.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

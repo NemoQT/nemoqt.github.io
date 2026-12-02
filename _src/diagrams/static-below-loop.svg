@@ -1,0 +1,16 @@
+<svg class="dg" viewBox="0 0 760 270" role="img" aria-labelledby="sb-t sb-d" xmlns="http://www.w3.org/2000/svg">
+<title id="sb-t">Static Below AI-assisted production and QA loop</title>
+<desc id="sb-d">The owner sets direction through written rules and directives. AI coding agents build in the Unity Editor through MCP and in Blender run headless. Changes pass validators and over 1,500 EditMode tests, then scripted players run real Windows builds through the normal controller. Results go into owner review packages and an issue registry, which feeds the next round. Verified backup checkpoints run alongside.</desc>
+<defs><marker id="sb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box warn" x="12" y="20" width="160" height="80" rx="10"/><text class="t" x="24" y="46">Owner direction</text><text class="s" x="24" y="66">rules files, directives,</text><text class="s" x="24" y="84">spending + release gates</text>
+<rect class="box accent" x="206" y="20" width="160" height="80" rx="10"/><text class="t" x="218" y="46">AI coding agents</text><text class="s" x="218" y="66">Claude Code, Cursor</text><text class="s" x="218" y="84">Unity via MCP, Blender</text>
+<rect class="box" x="400" y="20" width="160" height="80" rx="10"/><text class="t" x="412" y="46">Automated checks</text><text class="s" x="412" y="66">validators +</text><text class="s" x="412" y="84">1,532 EditMode tests</text>
+<rect class="box" x="594" y="20" width="154" height="80" rx="10"/><text class="t" x="606" y="46">Build-level QA</text><text class="s" x="606" y="66">scripted player, real</text><text class="s" x="606" y="84">builds, no teleporting</text>
+<rect class="box" x="400" y="170" width="160" height="80" rx="10"/><text class="t" x="412" y="196">Owner review</text><text class="s" x="412" y="216">screenshots, footage,</text><text class="s" x="412" y="234">review packages</text>
+<rect class="box" x="206" y="170" width="160" height="80" rx="10"/><text class="t" x="218" y="196">Issue registry</text><text class="s" x="218" y="216">2,566 entries,</text><text class="s" x="218" y="234">validated snapshot</text>
+<rect class="box muted" x="594" y="170" width="154" height="80" rx="10"/><text class="t" x="606" y="196">Backups</text><text class="s" x="606" y="216">700+ verified</text><text class="s" x="606" y="234">GitHub checkpoints</text>
+<path class="line" d="M172 60 L204 60" marker-end="url(#sb-a)"/><path class="line" d="M366 60 L398 60" marker-end="url(#sb-a)"/><path class="line" d="M560 60 L592 60" marker-end="url(#sb-a)"/>
+<path class="line" d="M640 100 C 640 140, 600 210, 562 210" marker-end="url(#sb-a)"/>
+<path class="line" d="M400 210 L368 210" marker-end="url(#sb-a)"/>
+<path class="line" d="M206 210 C 92 210, 92 150, 92 102" marker-end="url(#sb-a)"/>
+</svg>

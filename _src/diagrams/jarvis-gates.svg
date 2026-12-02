@@ -1,0 +1,18 @@
+<svg class="dg" viewBox="0 0 760 300" role="img" aria-labelledby="jg-t jg-d" xmlns="http://www.w3.org/2000/svg">
+<title id="jg-t">JARVIS research and safety gates</title>
+<desc id="jg-d">Ideas move from research with false-discovery-rate control, to an untouched holdout confirmation, to robustness checks, to a nine-step readiness check, before paper trading in a sandbox. A live trading path does not exist in the code. A person controls start and stop with a PIN, an emergency lock and a kill file.</desc>
+<defs><marker id="jg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="12" y="40" width="134" height="76" rx="10"/><text class="t" x="24" y="66">Research</text><text class="s" x="24" y="86">56k+ ideas tested</text><text class="s" x="24" y="104">FDR control</text>
+<rect class="box" x="166" y="40" width="134" height="76" rx="10"/><text class="t" x="178" y="66">Holdout</text><text class="s" x="178" y="86">register once,</text><text class="s" x="178" y="104">look once</text>
+<rect class="box" x="320" y="40" width="134" height="76" rx="10"/><text class="t" x="332" y="66">Robustness</text><text class="s" x="332" y="86">rejected the one</text><text class="s" x="332" y="104">formal pass</text>
+<rect class="box" x="474" y="40" width="134" height="76" rx="10"/><text class="t" x="486" y="66">Readiness R1–R9</text><text class="s" x="486" y="86">refused paper</text><text class="s" x="486" y="104">promotion 3 times</text>
+<rect class="box accent" x="628" y="40" width="120" height="76" rx="10"/><text class="t" x="640" y="66">Paper only</text><text class="s" x="640" y="86">sandbox hosts</text><text class="s" x="640" y="104">enforced in code</text>
+<path class="line" d="M146 78 L164 78" marker-end="url(#jg-a)"/><path class="line" d="M300 78 L318 78" marker-end="url(#jg-a)"/><path class="line" d="M454 78 L472 78" marker-end="url(#jg-a)"/><path class="line" d="M608 78 L626 78" marker-end="url(#jg-a)"/>
+<rect class="box muted" x="628" y="150" width="120" height="56" rx="10"/><text class="t" x="640" y="174">Live trading</text><text class="s" x="640" y="194">does not exist</text>
+<path class="line dash" d="M688 116 L688 148"/>
+<rect class="box warn" x="12" y="176" width="440" height="100" rx="12"/>
+<text class="t" x="28" y="202">A person stays in control</text>
+<text class="s" x="28" y="224">PIN for start, resume, stop and reset · emergency lock that survives restarts · kill file</text>
+<text class="s" x="28" y="244">risk settings can only be tightened · one-time codes for broker test orders</text>
+<text class="s" x="28" y="264">restarts default to stopped · signed, short-lived remote commands</text>
+</svg>

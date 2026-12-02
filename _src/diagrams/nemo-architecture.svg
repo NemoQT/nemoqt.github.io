@@ -1,0 +1,30 @@
+<svg class="dg" viewBox="0 0 760 400" role="img" aria-labelledby="na-t na-d" xmlns="http://www.w3.org/2000/svg">
+<title id="na-t">NEMO Growth platform architecture</title>
+<desc id="na-d">Public website, contact form and AI website assistant, plus a role-based staff app with the prospect pipeline, NEMO Manager, proposals and team tools, all call one TypeScript API. The API uses PostgreSQL and connects to OpenAI models, Gmail and Stripe. An ads integration is built but not in use.</desc>
+<defs><marker id="na-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box muted" x="16" y="16" width="220" height="168" rx="12"/>
+<text class="s" x="32" y="40">PUBLIC · nemogrowth.com</text>
+<rect class="box" x="32" y="52" width="188" height="34" rx="8"/><text class="t" x="44" y="74">Website and packages</text>
+<rect class="box" x="32" y="92" width="188" height="34" rx="8"/><text class="t" x="44" y="114">Contact form (SMS consent)</text>
+<rect class="box accent" x="32" y="132" width="188" height="34" rx="8"/><text class="t" x="44" y="154">AI website assistant</text>
+<rect class="box muted" x="16" y="200" width="220" height="184" rx="12"/>
+<text class="s" x="32" y="224">STAFF APP · role-based</text>
+<rect class="box" x="32" y="236" width="188" height="30" rx="8"/><text class="t" x="44" y="256">Prospect pipeline</text>
+<rect class="box accent" x="32" y="272" width="188" height="30" rx="8"/><text class="t" x="44" y="292">NEMO Manager (AI)</text>
+<rect class="box" x="32" y="308" width="188" height="30" rx="8"/><text class="t" x="44" y="328">Proposals · agreements</text>
+<rect class="box" x="32" y="344" width="188" height="30" rx="8"/><text class="t" x="44" y="364">Team · audit log</text>
+<rect class="box" x="300" y="150" width="170" height="100" rx="12"/>
+<text class="t" x="316" y="182">TypeScript API</text><text class="s" x="316" y="202">Express 5 · OpenAPI</text><text class="s" x="316" y="220">policies + tests</text>
+<path class="line" d="M236 100 C 268 100, 268 180, 298 182" marker-end="url(#na-a)"/>
+<path class="line" d="M236 292 C 268 292, 268 220, 298 218" marker-end="url(#na-a)"/>
+<rect class="box" x="300" y="300" width="170" height="70" rx="12"/><text class="t" x="316" y="330">PostgreSQL</text><text class="s" x="316" y="350">Drizzle ORM · migrations</text>
+<path class="line" d="M385 250 L385 298" marker-end="url(#na-a)"/>
+<rect class="box accent" x="540" y="40" width="200" height="56" rx="10"/><text class="t" x="556" y="64">OpenAI models</text><text class="s" x="556" y="84">via Replit integration</text>
+<rect class="box" x="540" y="112" width="200" height="44" rx="10"/><text class="t" x="556" y="139">Gmail</text>
+<rect class="box" x="540" y="172" width="200" height="44" rx="10"/><text class="t" x="556" y="199">Stripe checkout</text>
+<rect class="box muted" x="540" y="232" width="200" height="56" rx="10"/><text class="t" x="556" y="256">Meta / Google Ads</text><text class="s" x="556" y="276">built, not in use</text>
+<path class="line" d="M470 180 C 505 180, 505 68, 538 68" marker-end="url(#na-a)"/>
+<path class="line" d="M470 190 C 505 190, 505 134, 538 134" marker-end="url(#na-a)"/>
+<path class="line" d="M470 200 L538 194" marker-end="url(#na-a)"/>
+<path class="line dash" d="M470 215 C 505 215, 505 260, 538 260" marker-end="url(#na-a)"/>
+</svg>

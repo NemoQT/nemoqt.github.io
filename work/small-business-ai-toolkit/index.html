@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Business AI Toolkit — Diego Jimenez Hueso</title>
+<meta name="description" content="A free, open-source demonstration of how a local business can use AI for inquiries, follow-ups, marketing, documents and reports, with fictional data and no API key required.">
+<meta name="author" content="Diego Jimenez Hueso">
+<link rel="canonical" href="https://nemoqt.github.io/work/small-business-ai-toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Small Business AI Toolkit — Diego Jimenez Hueso">
+<meta property="og:description" content="A free, open-source demonstration of how a local business can use AI for inquiries, follow-ups, marketing, documents and reports, with fictional data and no API key required.">
+<meta property="og:url" content="https://nemoqt.github.io/work/small-business-ai-toolkit/">
+<meta property="og:image" content="https://nemoqt.github.io/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1113" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Diego Jimenez Hueso, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="var(--accent)" stroke-width="3"/><text x="32" y="42.5" text-anchor="middle" fill="var(--accent)" font-family="var(--sans)" font-size="27" font-weight="700" letter-spacing="-1">DJ</text></svg>
+      <span>Diego Jimenez Hueso</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#work" aria-current="page">Work</a>
+      <a href="../../#approach">Approach</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="cs-hero">
+    <p class="crumbs"><a href="../../#work">← All work</a></p>
+    <ul class="chips"><li class="chip demo">Demo · fictional data</li><li class="chip">Open source</li><li class="chip">New, December 2026</li></ul>
+    <h1>Small Business AI Toolkit</h1>
+    <p class="lead">One practical tool for the jobs that eat a local business owner's day: answering inquiries, following up on time and planning what to post. AI drafts, and the owner decides.</p>
+    <div class="actions" style="margin-top:20px"><a class="btn primary" href="https://nemoqt.github.io/small-business-ai-toolkit/">Try it in your browser</a><a class="btn" href="https://github.com/NemoQT/small-business-ai-toolkit">Source on GitHub</a></div>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product design and specification; developed with Claude Code</dd></div>
+      <div><dt>Built</dt><dd>December 2026, as a portfolio demonstration</dd></div>
+      <div><dt>Stack</dt><dd>JavaScript (ES modules), Node.js, zero dependencies</dd></div>
+      <div><dt>Status</dt><dd>Working demo with fictional data; not a client system</dd></div>
+    </dl>
+  </header>
+  <figure><img src="../../assets/img/toolkit-inquiries.png" alt="The toolkit's Inquiries tab: eight fictional customer messages for a heating company, an urgent no-heat request flagged for a person, and the rules that sorted it" width="1280" height="860"><figcaption>Inquiries for Northfield Heating &amp; Cooling, a fictional company. Each message shows the rules that sorted it and whether a person must handle it.</figcaption></figure>
+  <div class="cs-body">
+    <nav class="toc" aria-label="On this page"><ol>
+      <li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#approach">Approach</a></li>
+      <li><a href="#ai">How AI is used</a></li><li><a href="#build">What it does</a></li><li><a href="#results">Status</a></li>
+      <li><a href="#screens">Follow-ups</a></li><li><a href="#lessons">Design choices</a></li><li><a href="#links">Links</a></li></ol></nav>
+    <div class="prose">
+      <section id="problem"><h2>1. The problem</h2>
+        <p>Owners of salons, barbershops, restaurants, HVAC companies and independent shops spend hours a week on the same small jobs: answering the same questions, remembering who to call back and deciding what to post. AI can help with all of these, but most owners don't know where to start, and they rightly worry about customer privacy and about AI saying something wrong to a customer.</p>
+      </section>
+      <section id="role"><h2>2. My role</h2>
+        <p>I designed the toolkit around what I see in local businesses. I chose the jobs it covers, set the rules (fictional data, nothing sent automatically, privacy first) and specified how each module should behave. The code was written with Claude Code, an AI coding assistant, to that specification and checked by an automated test suite.</p>
+      </section>
+      <section id="approach"><h2>3. Approach</h2>
+        <figure><svg class="dg" viewBox="0 0 760 270" role="img" aria-labelledby="tk-t tk-d" xmlns="http://www.w3.org/2000/svg">
+<title id="tk-t">Small Business AI Toolkit data flow</title>
+<desc id="tk-d">Customer messages and the business profile go through personal-data redaction, then through three modules (inquiries, follow-ups, marketing) that produce drafts and ready-to-use ChatGPT prompts. The owner approves or rejects every draft. Nothing is sent automatically.</desc>
+<defs><marker id="tk-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="box" x="12" y="40" width="150" height="44" rx="8"/><text class="t" x="24" y="67">Customer messages</text>
+<rect class="box" x="12" y="104" width="150" height="44" rx="8"/><text class="t" x="24" y="131">Business profile</text>
+<rect class="box warn" x="196" y="60" width="130" height="72" rx="10"/><text class="t" x="208" y="88">Privacy filter</text><text class="s" x="208" y="108">removes emails,</text><text class="s" x="208" y="124">phones, card numbers</text>
+<rect class="box accent" x="360" y="24" width="200" height="144" rx="12"/>
+<text class="t" x="376" y="50">Three modules</text>
+<text class="s" x="376" y="78">Inquiries · sort, flag, draft replies</text><text class="s" x="376" y="106">Follow-ups · due dates + approvals</text><text class="s" x="376" y="134">Marketing · calendar + post drafts</text>
+<rect class="box" x="594" y="24" width="154" height="56" rx="10"/><text class="t" x="606" y="48">Drafts</text><text class="s" x="606" y="68">labeled as drafts</text>
+<rect class="box" x="594" y="96" width="154" height="56" rx="10"/><text class="t" x="606" y="120">ChatGPT prompts</text><text class="s" x="606" y="140">copy-ready, redacted</text>
+<rect class="box warn" x="360" y="204" width="388" height="52" rx="10"/><text class="t" x="376" y="228">Owner approves or rejects every draft</text><text class="s" x="376" y="246">There is no send function. Nothing leaves the device.</text>
+<path class="line" d="M162 62 C 180 62, 180 88, 194 90" marker-end="url(#tk-a)"/><path class="line" d="M162 126 C 180 126, 180 106, 194 104" marker-end="url(#tk-a)"/>
+<path class="line" d="M326 96 L358 96" marker-end="url(#tk-a)"/>
+<path class="line" d="M560 70 L592 56" marker-end="url(#tk-a)"/><path class="line" d="M560 120 L592 124" marker-end="url(#tk-a)"/>
+<path class="line" d="M671 152 C 671 178, 600 190, 560 202" marker-end="url(#tk-a)"/>
+</svg><figcaption>Everything stays on the device. Every draft needs the owner's approval.</figcaption></figure>
+        <ul>
+          <li><b>Works with no account and no key.</b> It is a static web page, and the logic runs in the browser.</li>
+          <li><b>Transparent rules.</b> Inquiry sorting uses visible keyword signals, so the owner can see why a message was marked "urgent".</li>
+          <li><b>Human-in-the-loop by construction.</b> Follow-ups move from draft to approved or rejected, and the code has no send function at all.</li>
+        </ul>
+      </section>
+      <section id="ai"><h2>4. How AI is used</h2>
+        <p>By default the toolkit doesn't call any AI service. For each task it builds a ready-to-paste ChatGPT prompt that contains:</p>
+        <ul>
+          <li>the business's details;</li>
+          <li>the customer's message with personal details removed;</li>
+          <li>the format the answer should take;</li>
+          <li>a "check before you use it" list.</li>
+        </ul>
+        <p>That is how most small businesses will actually use AI: inside a tool they already have. An optional command-line mode can call the OpenAI API with the user's own key. It is off unless explicitly configured, and it sends only redacted text.</p>
+      </section>
+      <section id="build"><h2>5. What it does</h2>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Module</th><th>What the owner gets</th></tr></thead>
+          <tbody>
+            <tr><td>Inquiries</td><td>Messages sorted into booking, price, hours, complaint, reschedule, urgent, job or other, with a priority, a "needs you personally" flag and a draft reply that uses only facts from the business profile</td></tr>
+            <tr><td>Follow-ups</td><td>Tasks with due dates, draft follow-up messages, and an approve/reject queue. Nothing is ever sent by the tool.</td></tr>
+            <tr><td>Marketing</td><td>A content calendar, social post drafts and seasonal promotion ideas for the type of business, all labeled as drafts to edit</td></tr>
+            <tr><td>Privacy filter</td><td>Removes emails, phone numbers and card-like numbers before any text is turned into a ChatGPT prompt</td></tr>
+          </tbody></table></div>
+      </section>
+      <section id="results"><h2>6. Status</h2>
+        <ul>
+          <li>Working in the browser and on the command line, with six fictional example businesses.</li>
+          <li>74 automated tests, all passing on 2 December 2026, with continuous integration set up for Node.js 20 and 22.</li>
+          <li>Sorting rules checked against 84 hand-labeled fictional messages: 83 sorted correctly. I wrote that set alongside the rules, so it shows the rules behave as designed, not real-world accuracy.</li>
+          <li><b>Not</b> a system delivered to a client, and no results from real use are claimed.</li>
+        </ul>
+      </section>
+      <section id="screens"><h2>7. Follow-ups</h2>
+        <figure><img src="../../assets/img/toolkit-follow-ups.png" alt="The toolkit's Follow-ups tab: tasks with due dates and draft messages, each with Approve and Reject buttons" width="1280" height="860" loading="lazy"><figcaption>Follow-ups wait for approval. Approving only marks a draft as approved; nothing is sent.</figcaption></figure>
+      </section>
+      <section id="lessons"><h2>8. Design choices worth copying</h2>
+        <ol>
+          <li><b>Start from the job, not the model.</b> Each module solves one recognizable task.</li>
+          <li><b>Remove personal data before AI ever sees it.</b></li>
+          <li><b>Make the safe path the only path.</b> There is no send button to misuse.</li>
+          <li><b>Show your reasoning.</b> Visible rules and assumptions build an owner's trust faster than clever output.</li>
+        </ol>
+      </section>
+      <section id="links"><h2>9. Links</h2>
+        <ul>
+          <li><a href="https://nemoqt.github.io/small-business-ai-toolkit/">Live demo</a></li>
+          <li><a href="https://github.com/NemoQT/small-business-ai-toolkit">Source, tests and example outputs</a></li>
+          <li><a href="../ai-workshop-resources/">The workshop that teaches the same habits</a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Diego Jimenez Hueso · NEMO Growth LLC · Central New Jersey.<br>Independent work. Product names (ChatGPT, OpenAI, Replit, Webull, Alpaca, Unity) are used only to describe tools; no affiliation or endorsement is implied.</p>
+    <p><a href="mailto:hello@nemogrowth.com">hello@nemogrowth.com</a> · <a href="https://www.linkedin.com/in/diego-jimenez-hueso-646069340/">LinkedIn</a> · <a href="https://github.com/NemoQT">GitHub</a> · <a href="https://nemogrowth.com">nemogrowth.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
